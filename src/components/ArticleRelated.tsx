@@ -185,7 +185,7 @@ export function prepareArticleEnding(current: IPost, posts: IPost[], html: strin
     let recommendation: Recommendation | null = null;
     const contentHtml = html.replace(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/gi, (paragraph, body: string) => {
         if (recommendation || !/^\s*(?:<(?:strong|em)>)*Lees\s+ook\b/i.test(body)) return paragraph;
-        const links = [...body.matchAll(/<a\b[^>]*\bhref=(["'])(.*?)\1[^>]*>/gi)];
+        const links = [...body.matchAll(/<a\b[^>]*\shref=(["'])(.*?)\1[^>]*>/gi)];
         if (links.length !== 1) return paragraph;
         const slug = articleSlug(links[0][2], siteUrl);
         const target = posts.find((p) => p.slug === slug && p.slug !== current.slug);
@@ -223,13 +223,13 @@ export default function ArticleRelated({ current, posts, recommendation }: {
                             <li key={p.slug}>
                                 <Link
                                     href={`/blog/${encodeURIComponent(p.slug)}`}
-                                    className="group flex h-full items-center sm:flex-col sm:items-stretch rounded-2xl border border-[var(--card-border)] bg-[var(--card-background)] overflow-hidden transition-all duration-300 hover:border-[var(--secondary)] hover:shadow-lg hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--secondary)]"
+                                    className="group flex h-full flex-col rounded-2xl border border-[var(--card-border)] bg-[var(--card-background)] overflow-hidden transition-all duration-300 hover:border-[var(--secondary)] hover:shadow-lg hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--secondary)]"
                                 >
-                                    <span className="relative block w-2/5 sm:w-full aspect-[16/9] shrink-0 overflow-hidden rounded-lg sm:rounded-none ml-3 sm:ml-0">
-                                        <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 250px, (min-width: 640px) 50vw, 40vw"
+                                    <span className="relative block w-full aspect-[16/9] shrink-0 overflow-hidden">
+                                        <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 250px, (min-width: 640px) 50vw, 100vw"
                                             className="object-contain object-left-bottom" />
                                     </span>
-                                    <span className="flex min-w-0 flex-1 flex-col gap-2 p-4 pl-3 sm:pl-4">
+                                    <span className="flex min-w-0 flex-1 flex-col gap-2 p-4">
                                         <span className="block font-semibold leading-snug text-[var(--foreground)] group-hover:text-[var(--secondary)] transition-colors [overflow-wrap:anywhere]">{p.title}</span>
                                         <span className="mt-auto pt-1 text-sm font-semibold text-[var(--secondary)]" aria-hidden="true">Lees meer →</span>
                                     </span>
