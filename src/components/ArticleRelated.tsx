@@ -178,20 +178,38 @@ function articleSlug(href: string, siteUrl: string): string | undefined {
     }
 }
 
-/** Move the first standalone recommendation from the rendered Markdown, keeping its link text and any explanation. */
+const LEGACY_BOX = /<(p|div|aside)\b[^>]*\sclass=(?:"[^"]*\blees-ook\b[^"]*"|'[^']*\blees-ook\b[^']*')[^>]*>([\s\S]*?)<\/\1>/gi;
+const LEES_OOK = /^(\s*(?:<(?:strong|em)\b[^>]*>)*Lees\s+ook)\b/i;
+
+function authoredRecommendation(body: string, current: IPost, posts: IPost[], siteUrl: string): Recommendation | null {
+    if (!LEES_OOK.test(body)) return null;
+    const links = [...body.matchAll(/<a\b[^>]*\shref=(["'])(.*?)\1[^>]*>/gi)];
+    if (links.length !== 1) return null;
+    const slug = articleSlug(links[0][2], siteUrl);
+    const target = posts.find((p) => p.slug === slug && p.slug !== current.slug);
+    if (!target) return null;
+    const line = body.replace(LEES_OOK, (label, _lead, offset, text) =>
+        /^(?:<\/(?:strong|em)>)*\s*:/.test(text.slice(offset + label.length)) ? label : `${label}:`);
+    return { slug: target.slug, title: target.title, paragraph: line };
+}
+
+/** Move a valid legacy box or standalone Markdown paragraph into the shared ending. */
 export function prepareArticleEnding(current: IPost, posts: IPost[], html: string, siteUrl: string): {
     contentHtml: string; recommendation: Recommendation | null;
 } {
     let recommendation: Recommendation | null = null;
-    const contentHtml = html.replace(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/gi, (paragraph, body: string) => {
-        if (recommendation || !/^\s*(?:<(?:strong|em)>)*Lees\s+ook\b/i.test(body)) return paragraph;
-        const links = [...body.matchAll(/<a\b[^>]*\shref=(["'])(.*?)\1[^>]*>/gi)];
-        if (links.length !== 1) return paragraph;
-        const slug = articleSlug(links[0][2], siteUrl);
-        const target = posts.find((p) => p.slug === slug && p.slug !== current.slug);
-        if (!target) return paragraph;
-        const line = body.replace(/^(\s*(?:<(?:strong|em)>)*Lees\s+ook)(?!(?:<\/(?:strong|em)>)*\s*:)/i, '$1:');
-        recommendation = { slug: target.slug, title: target.title, paragraph: line };
+    const withoutLegacy = html.replace(LEGACY_BOX, (box, _tag: string, body: string) => {
+        if (!LEES_OOK.test(body)) return box;
+        const picked = authoredRecommendation(body, current, posts, siteUrl);
+        if (picked && !recommendation) recommendation = picked;
+        // A service reference is ordinary editorial copy. A stale or self-linked article widget is superseded.
+        if (!picked && !/<a\b[^>]*\shref=["'](?:https?:\/\/[^/"']+)?\/blog\//i.test(body)) return `<p>${body}</p>`;
+        return '';
+    }).replace(/<div class="container">\s*<div class="row justify-content-center">\s*<div class="col-lg-10 col-xl-8 mx-auto">\s*<\/div>\s*<\/div>\s*<\/div>/g, '');
+    const contentHtml = withoutLegacy.replace(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/gi, (paragraph, body: string) => {
+        const picked = authoredRecommendation(body, current, posts, siteUrl);
+        if (!picked || recommendation) return paragraph;
+        recommendation = picked;
         return '';
     });
     const next = recommendation ?? rankedRelated(current, posts)[0] ?? null;
