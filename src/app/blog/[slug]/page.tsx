@@ -8,7 +8,7 @@ import { getAuthorBySlug } from '@/data/authors';
 import { siteDetails } from '@/data/siteDetails';
 import Container from '@/components/Container';
 import BlogContent from '@/components/BlogContent';
-import ArticleRelated from '@/components/ArticleRelated';
+import ArticleRelated, { prepareArticleEnding } from '@/components/ArticleRelated';
 import ArticleScanCta from '@/components/ArticleScanCta';
 import { scrollableWide } from '@/utils/articleHtml';
 import { postLastmod } from '@/utils/lastmod';
@@ -59,7 +59,9 @@ const BlogPostPage = async ({ params }: { params: Promise<{ slug: string }> }) =
         notFound();
     }
 
-    const contentHtml = scrollableWide(await getPostHtml(slug));
+    const articleHtml = scrollableWide(await getPostHtml(slug));
+    const allPosts = getAllPosts();
+    const { contentHtml, recommendation } = prepareArticleEnding(post, allPosts, articleHtml, SITE_URL);
     const author = getAuthorBySlug(post.authorSlug);
 
 
@@ -179,7 +181,7 @@ const BlogPostPage = async ({ params }: { params: Promise<{ slug: string }> }) =
                         </div>
                     )}
 
-                    <ArticleRelated current={post} posts={getAllPosts()} />
+                    <ArticleRelated current={post} posts={allPosts} recommendation={recommendation} />
                 </div>
             </Container>
         </div>
