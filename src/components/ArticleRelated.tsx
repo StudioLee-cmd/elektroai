@@ -210,12 +210,16 @@ export function prepareArticleEnding(current: IPost, posts: IPost[], html: strin
         if (target && !recommendation) recommendation = authoredRecommendation(body, target);
         return '';
     }).replace(/<div class="container">\s*<div class="row justify-content-center">\s*<div class="col-lg-10 col-xl-8 mx-auto">\s*<\/div>\s*<\/div>\s*<\/div>/g, '');
-    const contentHtml = withoutLegacy.replace(/<p(?:\s[^>]*)?>([\s\S]*?)<\/p>/gi, (paragraph, body: string) => {
-        if (recommendation) return paragraph;
-        const target = nextPost(authoredSlug(body, siteUrl));
-        if (!target) return paragraph;
-        recommendation = authoredRecommendation(body, target);
-        return '';
+    const contentHtml = withoutLegacy.replace(/(<p(?:\s[^>]*)?>)([\s\S]*?)<\/p>/gi, (paragraph, opening: string, body: string) => {
+        const target = recommendation ? undefined : nextPost(authoredSlug(body, siteUrl));
+        if (target) {
+            recommendation = authoredRecommendation(body, target);
+            return '';
+        }
+        // Keep secondary references in their original paragraphs, with a cue distinct from the ending.
+        const prose = body.replace(/^(\s*(?:<(?:strong|em)\b[^>]*>)*)Lees\s+ook(?=(?:<\/(?:strong|em)>)*\s*:)/i,
+            '$1Meer informatie');
+        return prose === body ? paragraph : opening + prose + '</p>';
     });
     const next = recommendation ?? rankedRelated(current, posts)[0] ?? null;
     return { contentHtml, recommendation: next };
