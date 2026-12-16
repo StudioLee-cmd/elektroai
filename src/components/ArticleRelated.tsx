@@ -178,51 +178,62 @@ function articleSlug(href: string, siteUrl: string): string | undefined {
     }
 }
 
-const LEGACY_BOX = /<(p|div|aside)\b[^>]*\sclass=(?:"[^"]*\blees-ook\b[^"]*"|'[^']*\blees-ook\b[^']*')[^>]*>([\s\S]*?)<\/\1>/gi;
-const LEES_OOK = /^(\s*(?:<(?:strong|em)\b[^>]*>)*Lees\s+ook)\b/i;
+const CALLOUT = /<(p|div|aside)\b[^>]*\sclass=(?:"[^"]*\blees-ook\b[^"]*"|'[^']*\blees-ook\b[^']*')[^>]*>([\s\S]*?)<\/\1>|<(p|div|aside)\b[^>]*>((?:[^<]|<(?!\/?(?:p|div|aside)\b))*)<\/\3>/gi;
+const LEES_OOK = /^(\s*(?:<(?:a|strong|em|span|b|i)\b[^>]*>\s*)*)Lees(?:\s|&nbsp;)+ook\b/i;
+const COLON = /^(?:\s*<\/(?:a|strong|em|span|b|i)>)*\s*:/i;
+const LABEL_TEXT = new RegExp(String.raw`[\p{L}\p{N}]`, 'u');
 
-function authoredSlug(body: string, siteUrl: string): string | undefined {
-    if (!LEES_OOK.test(body)) return;
-    const links = [...body.matchAll(/<a\b[^>]*\shref=(["'])(.*?)\1[^>]*>/gi)];
-    return links.length === 1 ? articleSlug(links[0][2], siteUrl) : undefined;
+function hasLinkText(html: string): boolean {
+    const text = html.replace(LEES_OOK, '$1').replace(COLON, '')
+        .replace(/<!--[\s\S]*?-->|<[^>]*>/g, '')
+        .replace(/&(?:nbsp|#160|#xa0|#8203|#x200b);|[\s\u200b\u200c\u200d\ufeff]/gi, '');
+    return LABEL_TEXT.test(text);
 }
 
-function authoredRecommendation(body: string, target: IPost): Recommendation {
-    const label = body.match(LEES_OOK)?.[0] || '';
-    const rest = body.slice(label.length);
-    const separator = /^(?:<\/(?:strong|em)>)*\s*:/.test(rest) ? '' : ':';
-    return { slug: target.slug, title: target.title, paragraph: label + separator + rest };
-}
-
-/** Move a valid legacy box or standalone Markdown paragraph into the shared ending. */
+/** Move one authored callout into the shared ending and keep other references in the prose. */
 export function prepareArticleEnding(current: IPost, posts: IPost[], html: string, siteUrl: string): {
     contentHtml: string; recommendation: Recommendation | null;
 } {
-    let recommendation: Recommendation | null = null;
-    const nextPost = (slug: string | undefined) => posts.find((p) => p.slug === slug && p.slug !== current.slug);
-    const withoutLegacy = html.replace(LEGACY_BOX, (box, _tag: string, inner: string) => {
-        const body = inner.match(/^\s*<p(?:\s[^>]*)?>([\s\S]*?)<\/p>\s*$/i)?.[1] ?? inner;
-        if (!LEES_OOK.test(body)) return box;
-        const slug = authoredSlug(body, siteUrl);
-        // Keep a service reference in the prose. An obsolete article widget is superseded by the new ending.
-        if (!slug) return `<p>${body}</p>`;
-        const target = nextPost(slug);
-        if (target && !recommendation) recommendation = authoredRecommendation(body, target);
-        return '';
-    }).replace(/<div class="container">\s*<div class="row justify-content-center">\s*<div class="col-lg-10 col-xl-8 mx-auto">\s*<\/div>\s*<\/div>\s*<\/div>/g, '');
-    const contentHtml = withoutLegacy.replace(/(<p(?:\s[^>]*)?>)([\s\S]*?)<\/p>/gi, (paragraph, opening: string, body: string) => {
-        const target = recommendation ? undefined : nextPost(authoredSlug(body, siteUrl));
-        if (target) {
-            recommendation = authoredRecommendation(body, target);
-            return '';
+    const callouts = [];
+    for (const match of html.matchAll(CALLOUT)) {
+        const [, legacy, legacyBody, tag, inlineBody] = match;
+        let body = legacy
+            ? legacyBody.match(/^\s*<p(?:\s[^>]*)?>([\s\S]*?)<\/p>\s*$/i)?.[1] ?? legacyBody
+            : inlineBody;
+        const label = body.match(LEES_OOK)?.[0];
+        if (!label || (!legacy && !COLON.test(body.slice(label.length)))) continue;
+        const links = [...body.matchAll(/(<a\b[^>]*\shref=(["'])(.*?)\2[^>]*>)([\s\S]*?)<\/a>/gi)];
+        const slug = links.length === 1 ? articleSlug(links[0][3], siteUrl) : undefined;
+        const target = slug && posts.find((p) => p.slug === slug && p.slug !== current.slug);
+        const readable = target && hasLinkText(links[0][4]);
+        if (target && !readable) {
+            const title = target.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const [anchor, opening, , , description] = links[0];
+            const wrappedLabel = LEES_OOK.test(description);
+            body = body.replace(anchor, () => `${opening}${wrappedLabel ? description + ' ' : ''}${title}</a>`);
         }
-        // Keep secondary references in their original paragraphs, with a cue distinct from the ending.
-        const prose = body.replace(/^(\s*(?:<(?:strong|em)\b[^>]*>)*)Lees\s+ook(?=(?:<\/(?:strong|em)>)*\s*:)/i,
-            '$1Meer informatie');
-        return prose === body ? paragraph : opening + prose + '</p>';
-    });
-    const next = recommendation ?? rankedRelated(current, posts)[0] ?? null;
-    return { contentHtml, recommendation: next };
+        if (!COLON.test(body.slice(label.length))) body = body.slice(0, label.length) + ':' + body.slice(label.length);
+        callouts.push({ start: match.index, end: match.index + match[0].length, target, readable, body,
+            obsolete: Boolean(legacy && slug && !target),
+            opening: !legacy && tag === 'p' ? match[0].slice(0, match[0].indexOf('>') + 1) : '<p>' });
+    }
+
+    const selected = callouts.find((callout) => callout.readable) ?? callouts.find((callout) => callout.target);
+    let offset = 0;
+    let contentHtml = '';
+    for (const callout of callouts) {
+        contentHtml += html.slice(offset, callout.start);
+        if (callout !== selected && !callout.obsolete) {
+            contentHtml += callout.opening + callout.body.replace(LEES_OOK, '$1Meer informatie') + '</p>';
+        }
+        offset = callout.end;
+    }
+    contentHtml = (contentHtml + html.slice(offset))
+        .replace(/<div class="container">\s*<div class="row justify-content-center">\s*<div class="col-lg-10 col-xl-8 mx-auto">\s*<\/div>\s*<\/div>\s*<\/div>/g, '');
+    const recommendation = selected?.target
+        ? { slug: selected.target.slug, title: selected.target.title, paragraph: selected.body }
+        : rankedRelated(current, posts)[0] ?? null;
+    return { contentHtml, recommendation };
 }
 
 export default function ArticleRelated({ current, posts, recommendation }: {
