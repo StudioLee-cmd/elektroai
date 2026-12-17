@@ -1,42 +1,166 @@
 ---
-title: "ElektroAI vs. Kantoorpersoneel: Waarom meer betalen als het minder oplevert?"
-seoTitle: "ElektroAI vs. Kantoorpersoneel"
-excerpt: "De harde cijfers. Waarom zou je €3000 per maand betalen aan personeel als AI het beter kan voor een fractie van de prijs?"
+title: "ElektroAI of kantoorpersoneel: wat kost het en wat levert het op?"
+slug: elektroai-vs-personeel
 date: "2026-01-25"
+excerpt: "Een kantoorkracht of een AI-systeem voor je telefoon, planning en facturen? Een eerlijke rekensom: wat elk kost, wat elk doet en wanneer een mens wint."
+image: "/images/blog/elektroai-vs-personeel.jpg"
 authorSlug: "tim-van-der-lee"
-image: "/images/blog/elektroai-vs-personeel.png"
-tags: ["Managed Service"]
+tags: ["Automatisering", "Omzet"]
 cluster: "automatisering"
+updated: "2026-12-18"
 ---
-Als je als elektricien groeit, loop je vroeg of laat tegen een muur aan. Je agenda zit vol, je telefoon blijft gaan, en de administratie stapelt zich op. Je kunt het kantoorwerk niet meer alleen af naast je fysieke werk. De logische stap die ondernemers al decennia maken is dan: iemand aannemen voor op kantoor. Een planner, een werkvoorbereider, of een administratief medewerker/telefoniste.
 
-Maar is dat in 2026 nog wel de slimste keuze? Personeel is goud waard, maar vooral **vakpersoneel** (de jongens met het gereedschap en de kennis). Goede elektriciens zijn schaars en verdien je geld mee. Kantoorpersoneel is puur kostenpost. En voor dat kantoorwerk is er nu een beter, sneller en goedkoper alternatief.
+Je agenda zit vol, de telefoon gaat terwijl je onder een vloer ligt en op zaterdag typ je werkbonnen over. Ergens in je tweede of derde jaar als zelfstandig elektricien komt de vraag: neem ik iemand aan voor op kantoor? Iemand die de telefoon opneemt, de planning bijhoudt en de facturen de deur uit doet.
 
-## De Kostenvergelijking: Schrik niet
+Dat is een goede vraag, maar wel een dure. In het rekenvoorbeeld hieronder kost een parttime kantoorkracht van 3 dagen 2.960 euro per maand. Tegelijk kan een groot deel van dat kantoorwerk nu door een AI-systeem worden gedaan: de telefoon opnemen, aanvragen uitvragen, afspraken inplannen, herinneringen sturen en facturen klaarzetten. Waarom zou je meer betalen voor iets dat minder oplevert? Of dat zo is, weet je pas als je naast elkaar zet wat elk van de twee wel en niet doet, en daar gaat de rekensom over.
 
-Laten we de feiten en harde cijfers eens op een rij zetten. Stel je neemt een parttime kantoormedewerker aan voor 24 uur per week. Wat kost dat nu echt?
-- **Bruto salaris:** €2.000 / maand (voor een beetje niveau).
-- **Werkgeverslasten (+30%):** €600 / maand bovenop die €2.000 (sociale premies, pensioen, verzekeringen).
-- **Facilitair:** Werkplek, bureau, stoel, laptop, software licenties, koffie, verwarming: €200 / maand.
-- **Risicoreservering:** vakantiegeld (het wettelijk minimum), doorbetaling bij ziekte (verzuimrisico) en transitievergoeding: reken met nog eens 10 tot 15% bovenop.
-- **Totaal: ± €3.000 - €3.500 per maand**
+Hieronder staat de rekensom die je zelf kunt maken, met eerlijk wat een mens beter doet. Het uitgangspunt van [workflow automatisering voor elektriciens](/automatisering) is niet dat je nooit meer iemand aanneemt. Het is dat je pas aanneemt voor het werk dat echt een mens vraagt.
 
-En wat krijg je daarvoor? Dan heb je iemand die er is van maandag tot woensdag, van 9 tot 5. Niet in het weekend. Niet 's avonds. Niet tijdens vakanties. En als ze griep heeft, of zwanger wordt, ligt je hele planning en bereikbaarheid stil. Bovendien moet je iemand inwerken, managen en functioneringsgesprekken voeren. Heb je daar zin in?
+**In het kort:**
 
-### ElektroAI: Het Slimme Alternatief
+- Het kantoorwerk van een elektricien met 1 tot 5 monteurs bestaat uit 6 taken: telefoon, aanvragen, planning, herinneringen, facturen en opvolging.
+- Een parttime kantoorkracht kost meer dan zijn brutoloon: vakantiegeld, werkgeverslasten en een werkplek tellen mee. En hij is alleen op werkdagen tijdens kantooruren bereikbaar.
+- Een AI-systeem neemt de telefoon op, ook 's avonds en in het weekend, en zet het herhaalwerk klaar.
+- Het pakket voor één gebruiker, met je website en een chatbot op je website, kost 79 euro per maand.
+- Een mens blijft beter in lastige gesprekken, meerwerk, klachten en het overzicht over een drukke planning met 4 of meer monteurs.
+- De slimste volgorde voor de meeste kleine bedrijven: eerst het herhaalwerk automatiseren, dan kijken of er genoeg mensenwerk overblijft voor een vacature.
 
-Vergelijk dat eens met ons Elite pakket (€297 / maand). Voor minder dan 10% van de €3.000 tot €3.500 die zo'n parttimer kost, krijg je een systeem dat vele malen krachtiger is:
-- **24/7 [Bereikbaarheid](/voice-ai):** AI slaapt nooit, is nooit ziek, gaat nooit op vakantie en neemt ook op zondagavond op.
-- **Oneindige Schaalbaarheid:** Bellen er 10 mensen tegelijk? De AI helpt ze allemaal tegelijk. Een mens kan maar één telefoon vasthouden.
-- **Geen Werkgeversrisico's:** Geen contracten, geen ontslagbescherming, geen gedoe met Arbo-diensten. Maandelijks opzegbaar.
-- **Altijd Vrolijk:** De AI heeft nooit een ochtendhumeur en staat elke klant even vriendelijk te woord.
+## Waar je kantoorwerk uit bestaat
 
-<div class="container"><div class="row justify-content-center"><div class="col-lg-10 col-xl-8 mx-auto"><p class="lees-ook my-5 px-4 py-3 rounded-3 fs-6 text-dark" style="background-color: rgba(193, 255, 114, 0.18);"><strong class="text-dark">Lees ook:</strong> <a href="/blog/werkspot-vs-elektroai-wat-is-slimmer" class="text-dark fw-semibold">Werkspot vs ElektroAI: wat is slimmer voor elektriciens?</a> →</p></div></div></div>
+Voordat je twee opties vergelijkt, moet je weten wat er gedaan moet worden. Schrijf 2 weken lang op wat je doet dat geen vakwerk is. Bij de meeste elektriciens komt het lijstje uit op deze 6 taken:
 
-## Managed Service: Het beste van twee werelden
+1. **De telefoon opnemen** tijdens klussen, 's avonds en in het weekend.
+2. **Aanvragen uitvragen:** wat is het probleem, waar, wanneer, is het spoed.
+3. **Afspraken plannen** en schuiven als een klus uitloopt.
+4. **Herinneringen sturen** zodat de klant thuis is.
+5. **Werkbonnen omzetten in facturen** en kijken of er betaald is.
+6. **Offertes opvolgen** die na een week nog geen antwoord hebben.
 
-Misschien denk je: "Maar ik ben digibeet, ik kan dat niet instellen." Of: "Ik vind het toch fijn als er een mens meekijkt." Dat snappen we heel goed. Daarom bieden we onze **Managed Service** aan.
+Zet er per taak bij hoe vaak hij langskomt en hoe lang hij duurt. Pas dan weet je of je een kantoorkracht voor 8 uur nodig hebt of voor 24 uur, en welk deel daarvan herhaalwerk is.
 
-Hierbij doet de AI het zware, Repetitieve werk, maar kijkt een expert van ons team (een echt mens) mee om alles in goede banen te leiden. Wij stellen de flows in, wij optimaliseren je advertenties, wij checken of alles goed loopt. Jij hebt de voordelen van een marketingteam en een binnendienst, zonder de loonlijst en de zorgen. Wij zijn jouw partner op afstand.
+### Voorbeeld: een week op kantoor
 
-De conclusie is simpel: investeer in mensen op de vloer (daar verdien je het geld, klussen draaien), en laat computers het kantoorwerk doen. Dat is hoe je in 2026 een winstgevend en ontspannen elektriciensbedrijf runt.
+Neem een bedrijf met 3 monteurs. In dit voorbeeld komen er per week 60 telefoontjes binnen, waarvan 20 buiten kantooruren. Er zijn 25 aanvragen, 30 afspraken, 35 werkbonnen en 8 openstaande offertes. Bijna alles daarvan is herhaalwerk: dezelfde vragen, dezelfde berichten, dezelfde stappen. Een paar gesprekken per week vragen echt een mens: een klant die boos is over een factuur, of een aannemer die wil overleggen over meerwerk.
+
+## Rekenvoorbeeld: wat een parttime kantoorkracht kost
+
+Een kantoorkracht kost meer dan het brutoloon. Een rekenvoorbeeld voor iemand met een contract van 3 dagen, met ronde bedragen:
+
+| Kostenpost | Per maand |
+|---|---|
+| Brutoloon | 2.000 euro |
+| Vakantiegeld (8%) | 160 euro |
+| Werkgeverslasten | 600 euro |
+| Werkplek, laptop en software | 200 euro |
+| Totaal | 2.960 euro |
+
+Dat is in dit voorbeeld ruim 35.000 euro per jaar. Het vakantiegeld is wettelijk minimaal 8% van het brutoloon. De werkgeverslasten en de werkplek zijn in dit voorbeeld geschat: vraag je boekhouder naar de echte bedragen voor jouw situatie.
+
+Er komen kosten bij die niet op de loonstrook staan. Bij ziekte betaal je het loon tot 2 jaar door. Iemand nieuw inwerken kost jou de eerste weken zelf uren. En als je kantoorkracht met vakantie is, ligt het kantoorwerk weer bij jou.
+
+## Wat je voor dat geld krijgt, en wat niet
+
+Voor dat bedrag krijg je in het rekenvoorbeeld iemand die op 3 werkdagen van 9:00 tot 17:00 op kantoor zit. Dat is veel waard. Een goede kantoorkracht kent je klanten, weet welke monteur bij welke klus past en voelt aan wanneer een klant boos wordt.
+
+Wat je niet krijgt:
+
+- **Bereikbaarheid buiten kantoortijd.** Een storing om 21:00 of op zaterdag komt bij jou terecht, of bij je voicemail.
+- **Twee gesprekken tegelijk.** Bellen er 3 klanten tegelijk, dan krijgen er 2 de voicemail.
+- **Opvang bij ziekte en vakantie.** Dan ligt alles weer bij jou.
+- **Ruimte om te groeien zonder meer uren.** Komen er 2 keer zoveel aanvragen, dan heb je meer uren nodig.
+
+Juist dat eerste punt kost je klussen. Een klant met een storing om 21:00 belt door tot iemand opneemt.
+
+### Rekenvoorbeeld: gemiste oproepen
+
+Stel dat je in dit voorbeeld 15 oproepen per maand mist buiten kantoortijd. Waren er daarvan 5 een klus van gemiddeld 300 euro, dan laat je 1.500 euro per maand liggen. Een kantoorkracht van 9:00 tot 17:00 lost dat niet op. Hoe dat werkt bij gemiste oproepen, lees je in [klanten verliezen door een gemiste oproep](/blog/gemiste-oproep-elektricien-klanten-verliezen).
+
+## Wat een AI-systeem van het kantoorwerk overneemt
+
+Een AI-systeem doet het herhaalwerk rond je klussen. Per taak uit de lijst hierboven:
+
+- **Telefoon:** een [ai telefonist voor elektriciens](/voice-ai) neemt op als jij niet kunt, ook 's avonds en in het weekend. Hij vraagt naar de klacht, het adres en een voorkeursdag, en zet dat in een bericht voor jou.
+- **Aanvragen:** een [ai chatbot voor elektriciens](/chatbot) op je website stelt de vervolgvragen en vraagt om een foto van de meterkast.
+- **Planning:** de klant kiest zelf een moment uit de blokken die jij vrijgeeft.
+- **Herinneringen:** 2 dagen vooraf, de ochtend zelf en 30 minuten voor aankomst gaat er een bericht.
+- **Facturen:** een digitale werkbon zet de factuur klaar, jij kijkt hem na en verstuurt.
+- **Opvolging:** een offerte zonder antwoord krijgt op dag 3 en dag 7 een bericht, en op dag 14 krijg jij een melding om te bellen.
+
+Alles komt samen in een [crm voor elektriciens](/crm): per klant de gesprekken, afspraken, offertes en facturen op één plek. Dat is wat een kantoorkracht ook zou bijhouden, maar dan zonder overtypen.
+
+Wat het kost: het pakket voor één gebruiker, met je website en een chatbot op je website met beperkt gebruik, kost 79 euro per maand. De onderdelen die je erbij neemt en wat ze kosten, staan bij de [tarieven van ElektroAI](/tarieven).
+
+## Wat een AI-systeem niet overneemt
+
+Een eerlijke vergelijking noemt ook wat AI niet doet. Deze taken blijven bij een mens, bij jou of bij een kantoorkracht:
+
+- **Het lastige gesprek.** Een klant die boos is over een factuur, wil een mens spreken. Een goed systeem zet het gesprek klaar en waarschuwt jou, maar voert het niet.
+- **Meerwerk en prijsafspraken.** Of een extra groep in de offerte past, beslis jij.
+- **Een planning met veel bewegende delen.** Bij 4 of meer monteurs met projecten die uitlopen, materiaal dat te laat is en een aannemer die schuift, heb je iemand nodig die het geheel overziet.
+- **Een technisch oordeel.** De telefonist noteert wat de klant zegt. Of de installatie veilig is, zie jij pas ter plekke.
+
+Stel ook grenzen in. Een telefonist noemt geen prijs voor maatwerk, geeft geen technische diagnose en verwijst bij rook of brandlucht altijd naar 112 en waarschuwt jou direct.
+
+## De vergelijking naast elkaar
+
+![De vergelijking naast elkaar](/images/blog/elektroai-vs-personeel-2.jpg)
+
+| Punt | Kantoorkracht | AI-systeem |
+|---|---|---|
+| Kosten per maand | Zie rekenvoorbeeld | Vanaf 79 euro |
+| Bereikbaar | Werkdagen 9 tot 17 | Ook avond en weekend |
+| Gesprekken tegelijk | 1 | Meerdere |
+| Lastig gesprek | Sterk | Zet door naar jou |
+| Ziekte en vakantie | Valt uit | Loopt door |
+| Overzicht grote planning | Sterk | Beperkt |
+
+De kosten van de kantoorkracht komen uit het rekenvoorbeeld hierboven. De 79 euro is het pakket met je website en een chatbot. Wat je er verder bij neemt, komt daar bovenop. Vergelijk dus wat je echt nodig hebt.
+
+## Wanneer een mens op kantoor de goede keuze is
+
+Een AI-systeem is niet voor elk bedrijf het antwoord. Een kantoorkracht is de goede keuze als:
+
+1. Je **4 of meer monteurs** hebt en de planning elke dag verschuift.
+2. Je veel werk doet voor **vaste zakelijke opdrachtgevers** die overleg verwachten.
+3. Je **inkoop en voorraad** ook door iemand wilt laten regelen.
+4. Er na het automatiseren genoeg mensenwerk overblijft om **2 werkdagen** of meer te vullen.
+
+In al die gevallen is een mens zijn geld waard. Maar ook dan helpt het om eerst het herhaalwerk te automatiseren. Dan besteedt je kantoorkracht zijn uren aan het werk dat een mens vraagt, en niet aan het overtypen van werkbonnen.
+
+## Eerst automatiseren, dan aannemen
+
+Voor de meeste bedrijven met 1 tot 3 monteurs werkt deze volgorde:
+
+### Stap 1: automatiseer het herhaalwerk
+
+Begin met de taak die je nu de meeste avonden kost. Meestal is dat de telefoon of de werkbon. Hoe je de eerste stappen kiest, staat in [waar je begint met automatiseren: 5 workflows](/blog/waar-begin-je-automatiseren-elektricien-5-workflows).
+
+### Stap 2: kijk na 2 maanden wat er overblijft
+
+Schrijf opnieuw 2 weken op wat je aan kantoorwerk doet. Wat er nu nog staat, is het werk dat een mens vraagt.
+
+### Stap 3: beslis op dat lijstje
+
+Zijn het een paar losse gesprekken, dan doe je die zelf. Vult het 2 werkdagen of meer, dan is een kantoorkracht voor dat werk een goede keuze, en hoeft die niet de telefoon op te nemen of werkbonnen over te typen.
+
+## Veelgestelde vragen
+
+### Merkt een klant dat hij met een AI-telefonist praat?
+
+Ja, en dat hoort zo. De telefonist zegt aan het begin dat de klant met een digitale assistent praat. Waar het de klant om gaat, is dat zijn vraag goed wordt genoteerd en dat jij snel terugbelt.
+
+### Kan ik een AI-systeem en een kantoorkracht combineren?
+
+Ja. De telefonist neemt dan de avonden, weekenden en piekmomenten op, en de kantoorkracht pakt de gesprekken die een mens vragen. Beiden werken in hetzelfde systeem, zodat niemand iets dubbel doet.
+
+### Zit ik vast aan een contract?
+
+Nee. Het abonnement is maandelijks opzegbaar. Een kantoorkracht met een vast contract kun je niet zo snel opzeggen.
+
+### Wat als het AI-systeem een vraag niet begrijpt?
+
+Dan noteert het de vraag en zet het door naar jou. Je stelt zelf in welke vragen het beantwoordt en welke het altijd aan jou geeft.
+
+## Je volgende stap
+
+Schrijf deze en volgende week op welk kantoorwerk je doet en hoe vaak. Kijk daarna welk deel herhaalwerk is. Dat is het deel dat je eerst automatiseert, voordat je een vacature opent. Wat het voor jouw bedrijf kost, zie je bij de [tarieven van ElektroAI](/tarieven).
