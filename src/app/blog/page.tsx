@@ -7,6 +7,7 @@ import BlogSearch from '@/components/BlogSearch';
 
 import type { Metadata } from "next";
 import { siteDetails } from "@/data/siteDetails";
+import { isRealisticAi, supportPicture } from '@/utils/aiPicture';
 
 export const metadata: Metadata = {
     title: `Blog over AI voor ${siteDetails.niche.toLowerCase()} | ${siteDetails.siteName}`,
@@ -36,6 +37,7 @@ const BlogPage = async () => {
             excerpt: post.excerpt,
             date: post.date,
             image: post.image,
+            aiImage: isRealisticAi(post.image) || isRealisticAi(supportPicture(post.image)),
             tags: post.tags,
             cluster: post.cluster,
             author: author ? { name: author.name, image: author.image } : null,

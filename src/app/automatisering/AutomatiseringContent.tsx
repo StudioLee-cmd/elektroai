@@ -20,6 +20,7 @@ import {
   BsTelephone,
 } from "react-icons/bs";
 import { siteDetails } from "@/data/siteDetails";
+import AiLabel from '@/components/AiLabel';
 
 const niche = siteDetails.niche?.toLowerCase() || "elektriciens";
 const nicheSingular = niche.endsWith("s") ? niche.slice(0, -1) : niche;
@@ -186,13 +187,14 @@ export default function AutomatiseringContent() {
         >
           <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-2xl">
             <Image
-              src="/images/services/automatisering-hero.jpg"
+              src="/images/services/automatisering-hero.jpg" aria-describedby="ai-beeld-automatisering-hero"
               alt={`Workflow automatisering voor ${niche} (herinneringen, klus-updates, review-verzoeken automatisch)`}
               fill
               priority
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 1024px"
             />
+            <AiLabel id="ai-beeld-automatisering-hero" />
           </div>
         </motion.div>
       </section>
@@ -286,12 +288,13 @@ export default function AutomatiseringContent() {
           >
             <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-xl">
               <Image
-                src="/images/services/automatisering-workflow.jpg"
+                src="/images/services/automatisering-workflow.jpg" aria-describedby="ai-beeld-automatisering-workflow"
                 alt={`Flat-lay automatisering tools voor ${niche}`}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 1024px"
               />
+              <AiLabel id="ai-beeld-automatisering-workflow" />
             </div>
             <p className="text-center text-sm text-foreground-accent mt-3 max-w-2xl mx-auto">
               Bevestiging na boeking, herinnering 24u + 2u van tevoren, status-updates, review-verzoek 2u na klus: alles automatisch.
@@ -363,12 +366,13 @@ export default function AutomatiseringContent() {
               className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-xl"
             >
               <Image
-                src="/images/services/automatisering-section.jpg"
+                src="/images/services/automatisering-section.jpg" aria-describedby="ai-beeld-automatisering-section"
                 alt={`Workflow-builder canvas voor ${niche}`}
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
+              <AiLabel id="ai-beeld-automatisering-section" />
             </motion.div>
           </div>
         </div>

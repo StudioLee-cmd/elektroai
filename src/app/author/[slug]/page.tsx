@@ -5,6 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FiMail, FiLinkedin, FiTwitter } from 'react-icons/fi';
+import AiLabel, { aiLabelId } from '@/components/AiLabel';
+import { isRealisticAi } from '@/utils/aiPicture';
 
 export async function generateStaticParams() {
     return authors.map((author) => ({
@@ -113,24 +115,26 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
                             <Link
                                 key={post.slug}
                                 href={`/blog/${post.slug}`}
-                                className="bg-white rounded-2xl p-6 shadow-sm border border-black/5 hover:shadow-md transition-shadow"
+                                className="bg-white rounded-2xl p-6 shadow-sm border border-black/5 hover:shadow-md transition-shadow min-w-0 text-gray-900 [overflow-wrap:anywhere]"
                             >
-                                <div className="flex gap-6">
+                                <div className="flex flex-col sm:flex-row gap-4 sm:gap-6">
                                     <Image
                                         src={post.image}
                                         alt={post.title}
+                                        aria-describedby={isRealisticAi(post.image) ? aiLabelId(post.image) : undefined}
                                         width={200}
                                         height={150}
                                         className="rounded-xl object-cover"
                                     />
-                                    <div className="flex-1">
+                                    <div className="flex-1 min-w-0">
+                                        {isRealisticAi(post.image) && <AiLabel id={aiLabelId(post.image)} below />}
                                         <h3 className="text-2xl font-bold mb-2 hover:text-blue-600 transition-colors">
                                             {post.title}
                                         </h3>
                                         <p className="text-gray-600 mb-3">{post.excerpt}</p>
-                                        <div className="flex items-center gap-4 text-sm text-gray-500">
+                                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-gray-500">
                                             <span>{new Date(post.date).toLocaleDateString('nl-NL', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
-                                            <div className="flex gap-2">
+                                            <div className="flex flex-wrap gap-2">
                                                 {post.tags.map((tag) => (
                                                     <span key={tag} className="px-3 py-1 bg-gray-100 rounded-full text-xs">
                                                         {tag}
