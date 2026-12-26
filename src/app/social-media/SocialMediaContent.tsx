@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { BsCheck2Circle, BsArrowRight, BsWhatsapp, BsCalendar3, BsBarChart, BsCamera, BsMegaphone, BsPalette, BsGraphUp, BsPeople } from "react-icons/bs";
 import { siteDetails } from "@/data/siteDetails";
+import AiLabel from '@/components/AiLabel';
 
 const niche = siteDetails.niche?.toLowerCase() || "bedrijven";
 const nicheSingular = niche.endsWith("s") ? niche.slice(0, -1) : niche;
@@ -82,13 +83,14 @@ export default function SocialMediaContent() {
         >
           <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-2xl">
             <Image
-              src="/images/services/social-media-hero.jpg"
+              src="/images/services/social-media-hero.jpg" aria-describedby="ai-beeld-social-media-hero"
               alt="Instagram feed voor elektricien op smartphone"
               fill
               priority
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 1024px"
             />
+            <AiLabel id="ai-beeld-social-media-hero" />
           </div>
         </motion.div>
 
@@ -178,12 +180,13 @@ export default function SocialMediaContent() {
           >
             <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-xl">
               <Image
-                src="/images/services/social-media-workflow.jpg"
+                src="/images/services/social-media-workflow.jpg" aria-describedby="ai-beeld-social-media-workflow"
                 alt="Content planner met ring-light setup"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 1024px"
               />
+              <AiLabel id="ai-beeld-social-media-workflow" />
             </div>
             <p className="text-center text-sm text-foreground-accent mt-3 max-w-2xl mx-auto">
               Wij plannen, ontwerpen en publiceren. Jij focust op je vak.
@@ -314,12 +317,13 @@ export default function SocialMediaContent() {
               className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-xl"
             >
               <Image
-                src="/images/services/social-media-section.jpg"
+                src="/images/services/social-media-section.jpg" aria-describedby="ai-beeld-social-media-section"
                 alt="Instagram Reel voor elektricien"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
+              <AiLabel id="ai-beeld-social-media-section" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 30 }}

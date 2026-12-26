@@ -38,13 +38,14 @@ export default function ReviewPage() {
                 >
                     <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-2xl">
                         <Image
-                            src="/images/services/review-pakket-hero.jpg"
+                            src="/images/services/review-pakket-hero.jpg" aria-describedby="ai-beeld-review-pakket-hero"
                             alt="Review pakket voor elektriciens: NFC kaartjes en software setup"
                             fill
                             priority
                             className="object-cover"
                             sizes="(max-width: 1024px) 100vw, 1024px"
                         />
+                        <AiLabel id="ai-beeld-review-pakket-hero" />
                     </div>
                 </motion.div>
 
@@ -96,12 +97,13 @@ export default function ReviewPage() {
                     >
                         <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-xl">
                             <Image
-                                src="/images/services/review-pakket-workflow.jpg"
+                                src="/images/services/review-pakket-workflow.jpg" aria-describedby="ai-beeld-review-pakket-workflow"
                                 alt="Elektriciens eigenaar bekijkt review analytics dashboard"
                                 fill
                                 className="object-cover"
                                 sizes="(max-width: 1024px) 100vw, 1024px"
                             />
+                            <AiLabel id="ai-beeld-review-pakket-workflow" />
                         </div>
                         <p className="text-center text-sm text-gray-500 dark:text-gray-400 mt-3 max-w-2xl mx-auto">
                             Zie hoe je reviews-aantal groeit. Elke 5-sterren versterkt je positie in Google Maps en lokale search.
@@ -124,12 +126,13 @@ export default function ReviewPage() {
                             className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-xl"
                         >
                             <Image
-                                src="/images/services/review-pakket-section.jpg"
+                                src="/images/services/review-pakket-section.jpg" aria-describedby="ai-beeld-review-pakket-section"
                                 alt="Google Maps search result met 5-sterren rating voor elektriciens"
                                 fill
                                 className="object-cover"
                                 sizes="(max-width: 768px) 100vw, 50vw"
                             />
+                            <AiLabel id="ai-beeld-review-pakket-section" />
                         </motion.div>
                         <motion.div
                             initial={{ opacity: 0, x: 30 }}
@@ -199,3 +202,4 @@ export default function ReviewPage() {
 
 // Helper for icon import in map
 import { BsCheckCircleFill } from 'react-icons/bs';
+import AiLabel from '@/components/AiLabel';

@@ -7,6 +7,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { BsGlobe, BsPerson, BsEnvelope, BsTelephone, BsGeoAlt, BsCheckCircleFill, BsArrowRight } from "react-icons/bs";
 import { siteDetails } from "@/data/siteDetails";
+import AiLabel from '@/components/AiLabel';
 
 const niche = siteDetails.niche || "Bedrijven";
 const nicheLower = niche.toLowerCase();
@@ -211,13 +212,14 @@ export default function GratisWebsiteContent() {
         >
           <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-2xl">
             <Image
-              src="/images/services/gratis-website-hero.jpg"
+              src="/images/services/gratis-website-hero.jpg" aria-describedby="ai-beeld-gratis-website-hero"
               alt="Gratis website voor elektriciens: laptop met website design"
               fill
               priority
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 1024px"
             />
+            <AiLabel id="ai-beeld-gratis-website-hero" />
           </div>
         </motion.div>
 
@@ -253,12 +255,13 @@ export default function GratisWebsiteContent() {
           >
             <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-xl">
               <Image
-                src="/images/services/gratis-website-workflow.jpg"
+                src="/images/services/gratis-website-workflow.jpg" aria-describedby="ai-beeld-gratis-website-workflow"
                 alt="Top-down flat-lay van elektricien website ontwerpproces met wireframe schetsen"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 1024px"
               />
+              <AiLabel id="ai-beeld-gratis-website-workflow" />
             </div>
             <p className="text-center text-sm text-foreground-accent mt-3 max-w-2xl mx-auto">
               Eerst gratis preview: geen wireframe-fase, geen wekenlange offertes. Wij ontwerpen, jij beoordeelt.
@@ -307,12 +310,13 @@ export default function GratisWebsiteContent() {
               className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-xl"
             >
               <Image
-                src="/images/services/seo-section.jpg"
+                src="/images/services/seo-section.jpg" aria-describedby="ai-beeld-seo-section"
                 alt="Elektricien wordt online gevonden: telefoon met kaart en nieuwe aanvragen"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
+              <AiLabel id="ai-beeld-seo-section" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 30 }}

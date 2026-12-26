@@ -20,6 +20,7 @@ import {
   BsBookmark,
 } from "react-icons/bs";
 import { siteDetails } from "@/data/siteDetails";
+import AiLabel from '@/components/AiLabel';
 
 const niche = siteDetails.niche?.toLowerCase() || "bedrijven";
 const nicheSingular = niche.endsWith("s") ? niche.slice(0, -1) : niche;
@@ -164,13 +165,14 @@ export default function CrmContent() {
         >
           <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-2xl">
             <Image
-              src="/images/services/crm-hero.jpg"
+              src="/images/services/crm-hero.jpg" aria-describedby="ai-beeld-crm-hero"
               alt="CRM dashboard voor elektriciens: klantenbestand op één plek"
               fill
               priority
               className="object-cover"
               sizes="(max-width: 1024px) 100vw, 1024px"
             />
+            <AiLabel id="ai-beeld-crm-hero" />
           </div>
         </motion.div>
 
@@ -269,12 +271,13 @@ export default function CrmContent() {
           >
             <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-xl">
               <Image
-                src="/images/services/crm-workflow.jpg"
+                src="/images/services/crm-workflow.jpg" aria-describedby="ai-beeld-crm-workflow"
                 alt="Klant en elektricien verbonden via CRM"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 1024px"
               />
+              <AiLabel id="ai-beeld-crm-workflow" />
             </div>
             <p className="text-center text-sm text-foreground-accent mt-3 max-w-2xl mx-auto">
               Elke nieuwe afspraak en elk WhatsApp-gesprek landt automatisch in het juiste klantprofiel.
@@ -296,12 +299,13 @@ export default function CrmContent() {
               className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-[var(--card-border)] shadow-xl"
             >
               <Image
-                src="/images/services/crm-section.jpg"
+                src="/images/services/crm-section.jpg" aria-describedby="ai-beeld-crm-section"
                 alt="Klantprofiel met geschiedenis op tablet"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
+              <AiLabel id="ai-beeld-crm-section" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: 30 }}

@@ -5,6 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { IPost } from '@/utils/posts';
 import { relatedSubjects, type RelatedSubjects } from '@/data/relatedSubjects';
+import AiLabel, { aiLabelId } from '@/components/AiLabel';
+import { isRealisticAi } from '@/utils/aiPicture';
 
 // The article route moves an authored recommendation to the ending when it names another article on this site.
 // The site's subject map ranks the fallback and the cards. The cards use distinct destinations and existing covers.
@@ -264,8 +266,9 @@ export default function ArticleRelated({ current, posts, recommendation }: {
                                     className="group flex h-full flex-col rounded-2xl border border-[var(--card-border)] bg-[var(--card-background)] overflow-hidden transition-all duration-300 hover:border-[var(--secondary)] hover:shadow-lg hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--secondary)]"
                                 >
                                     <span className="relative block w-full aspect-[16/9] shrink-0 overflow-hidden">
-                                        <Image src={p.image} alt="" fill sizes="(min-width: 1024px) 250px, (min-width: 640px) 50vw, 100vw"
-                                            className="object-contain object-left-bottom" />
+                                        <Image src={p.image} alt="" aria-describedby={isRealisticAi(p.image) ? aiLabelId(p.image, 'verder-') : undefined} fill sizes="(min-width: 1024px) 250px, (min-width: 640px) 50vw, 100vw"
+                                            className="object-cover" />
+                                        {isRealisticAi(p.image) && <AiLabel id={aiLabelId(p.image, 'verder-')} />}
                                     </span>
                                     <span className="flex min-w-0 flex-1 flex-col gap-2 p-4">
                                         <span className="block font-semibold leading-snug text-[var(--foreground)] group-hover:text-[var(--secondary)] transition-colors [overflow-wrap:anywhere]">{p.title}</span>

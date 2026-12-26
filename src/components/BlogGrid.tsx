@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import AiLabel, { aiLabelId } from '@/components/AiLabel';
 
 interface Author {
     name: string;
@@ -15,6 +16,7 @@ interface PostWithAuthor {
     excerpt: string;
     date: string;
     image: string;
+    aiImage: boolean;
     tags: string[];
     cluster: string;
     author: Author | null;
@@ -87,19 +89,22 @@ export default function BlogGrid({ posts, clusters }: BlogGridProps) {
                         >
                             <Image
                                 src={post.image}
-                                alt={`${post.title} (AI-beeld)`}
+                                alt={post.title}
+                                aria-describedby={post.aiImage ? aiLabelId(post.image) : undefined}
                                 fill
-                                className="object-cover object-left-bottom origin-bottom-left transition-transform duration-300 group-hover:scale-105"
+                                className="object-cover transition-transform duration-300 group-hover:scale-105"
                             />
                             {/* Supporting image: only for articles from 2026-04-15 onwards */}
                             {post.date >= "2026-04-15" && (
                                 <img
                                     src={getSupportImage(post.image)}
-                                    alt={`${post.title} (AI-beeld)`}
+                                    alt={post.title}
+                                    aria-describedby={post.aiImage ? aiLabelId(post.image) : undefined}
                                     loading="lazy"
-                                    className="absolute inset-0 z-10 w-full h-full object-cover object-left-bottom opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                                    className="absolute inset-0 z-10 w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                                 />
                             )}
+                            {post.aiImage && <AiLabel id={aiLabelId(post.image)} />}
                         </Link>
                         <div className="flex flex-col flex-grow p-6">
                             <div className="flex gap-2 mb-3 flex-wrap">
